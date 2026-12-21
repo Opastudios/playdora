@@ -9,6 +9,7 @@
 <meta property="og:description" content="Todos os seus jogos de PC numa caixa só.">
 <meta property="og:image" content="img/biblioteca.jpg">
 <link rel="icon" href="img/playdora.png">
+<link rel="alternate" hreflang="en" href="en/">
 <style>
   :root {
     --noite: #16121d;
@@ -53,6 +54,10 @@
   .botao:active { transform: translateY(1px); }
   .botao svg { width: 18px; height: 18px; }
   .botao.pequeno { padding: 11px 20px; font-size: 15px; }
+
+  .idiomas { display: flex; align-items: center; gap: 22px; }
+  .idiomas > a:not(.botao) { color: var(--nevoa); text-decoration: none; font-size: 15px; }
+  .idiomas > a:not(.botao):hover { color: var(--creme); }
 
   /* abertura: a caixa */
   .abertura { padding: 56px 0 0; }
@@ -165,7 +170,7 @@
 
 <header class="faixa topo">
   <a class="marca" href="#"><img src="img/playdora.png" alt="">Playdora</a>
-  <a class="botao pequeno" href="#baixar">Baixar grátis</a>
+  <nav class="idiomas"><a href="en/" hreflang="en" lang="en">English</a><a class="botao pequeno" href="#baixar">Baixar grátis</a></nav>
 </header>
 
 <main>
@@ -177,7 +182,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
         Baixar para Windows
       </a>
-      <small>Grátis, 0,7 MB, Windows 10 e 11</small>
+      <small>Grátis, 0,8 MB, Windows 10 e 11</small>
     </div>
 
     <div class="caixa">
@@ -213,13 +218,15 @@
       <h2>Cada jogo com a sua história.</h2>
       <p>Abra um jogo e veja quanto você jogou, quando foi a última vez e quanto espaço ele ocupa.</p>
       <ul class="pontos">
+        <li><span><strong>Seu status</strong>: jogando, zerado, quero jogar ou abandonado, com filtro pra cada um.</span></li>
+        <li><span><strong>Conquistas da Steam</strong> com o seu progresso, e o atalho pra ver quanto tempo leva pra zerar.</span></li>
         <li><span><strong>Sua nota de 1 a 10</strong> e um bloco de anotações pra lembrar onde parou.</span></li>
         <li><span><strong>Backup dos saves</strong> sozinho toda vez que o jogo fecha. Deu ruim? Um clique e volta.</span></li>
         <li><span><strong>Trailer no destaque</strong>, sem som, quando você para um tempo em cima do jogo.</span></li>
       </ul>
     </div>
     <div class="moldura retrato">
-      <img src="img/pagina-do-jogo.jpg" width="780" height="1016" loading="lazy" alt="Página de Overcooked 2 no Playdora com tempo jogado, gráfico dos últimos 30 dias, nota 8 e anotações">
+      <img src="img/pagina-do-jogo.jpg" width="780" height="1016" loading="lazy" alt="Página de Bloons TD 6 no Playdora com tempo jogado, status, conquistas da Steam e gráfico dos últimos 30 dias">
     </div>
   </section>
 
@@ -239,7 +246,7 @@
       </div>
       <div class="aviso">
         <div class="ico" style="background:#2b2333;color:#79c6e6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 19h.01"/></svg></div>
-        <p>Saiu atualização de um jogo que você jogou este mês<small>Novidades dos seus jogos</small></p>
+        <p>Um jogo seu foi atualizado, com o resumo das notas do patch<small>Atualizações dos seus jogos</small></p>
       </div>
     </div>
   </section>
@@ -247,7 +254,7 @@
   <section class="faixa lado">
     <div class="texto">
       <h2>Mostre suas horas.</h2>
-      <p>O Playdora conta o tempo de cada jogo, de qualquer loja. Quando quiser, ele monta uma imagem pronta pra postar com o seu top 5, ou um mosaico da biblioteca inteira.</p>
+      <p>O Playdora conta o tempo de cada jogo, de qualquer loja. Quando quiser, ele monta uma imagem pronta pra postar com o seu top 5, um mosaico da biblioteca inteira ou a retrospectiva do seu ano.</p>
       <p>A imagem já vai pra área de transferência: é só colar.</p>
     </div>
     <div class="moldura retrato" style="max-width:400px">
@@ -262,6 +269,8 @@
       <div><h3>Busca rápida</h3><p>Digite parte do nome, mesmo com erro, e aperte Enter pra jogar.</p></div>
       <div><h3>No seu Discord</h3><p>Seu perfil mostra o jogo aberto e há quanto tempo você está nele.</p></div>
       <div><h3>Coleções e favoritos</h3><p>Separe do seu jeito: os da semana, os de jogar com os amigos, os pendentes.</p></div>
+      <div><h3>Os que você tem e não instalou</h3><p>Seus jogos da Steam e da Epic que não estão no PC, com botão de instalar.</p></div>
+      <div><h3>Libere espaço</h3><p>Veja os jogos grandes que você não abre há meses e desinstale dali mesmo.</p></div>
       <div><h3>Cinco temas</h3><p>Ameixa, Breu, Oceano, Floresta e Claro.</p></div>
       <div><h3>Se atualiza sozinho</h3><p>A versão nova entra quando o Playdora está quietinho na bandeja.</p></div>
     </div>

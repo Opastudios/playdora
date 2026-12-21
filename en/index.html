@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playdora: all your PC games in one place</title>
+<meta name="description" content="Playdora finds your games from Steam, Epic, Riot, Xbox, GOG, Battle.net, EA and other stores and opens them all from one place. Free for Windows 10 and 11.">
+<meta property="og:title" content="Playdora">
+<meta property="og:description" content="All your PC games in one box.">
+<meta property="og:image" content="../img/en-library.jpg">
+<link rel="icon" href="../img/playdora.png">
+<style>
+  :root {
+    --noite: #16121d;
+    --ameixa: #1d1826;
+    --cartao: #272033;
+    --ouro: #f3b94d;
+    --ouro-escuro: #261808;
+    --creme: #efe8dc;
+    --nevoa: #9c93a8;
+    --linha: rgba(239, 232, 220, 0.09);
+    --serifa: "Sitka Banner", "Sitka Heading", "Sitka Text", Georgia, "Times New Roman", serif;
+    --texto: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --largura: 1180px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--noite);
+    color: var(--creme);
+    font: 17px/1.6 var(--texto);
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--ouro); outline-offset: 3px; border-radius: 6px; }
+
+  .faixa { width: min(var(--largura), calc(100% - 48px)); margin: 0 auto; }
+
+  /* topo */
+  .topo { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  .marca { display: flex; align-items: center; gap: 12px; text-decoration: none; font: 28px/1 var(--serifa); }
+  .marca img { width: 34px; height: 34px; }
+  .botao {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--ouro); color: var(--ouro-escuro);
+    font: 600 16px/1 var(--texto); text-decoration: none;
+    padding: 15px 26px; border-radius: 999px;
+    transition: filter .15s ease, transform .15s ease;
+  }
+  .botao:hover { filter: brightness(1.07); }
+  .botao:active { transform: translateY(1px); }
+  .botao svg { width: 18px; height: 18px; }
+  .botao.pequeno { padding: 11px 20px; font-size: 15px; }
+
+  .idiomas { display: flex; align-items: center; gap: 22px; }
+  .idiomas > a:not(.botao) { color: var(--nevoa); text-decoration: none; font-size: 15px; }
+  .idiomas > a:not(.botao):hover { color: var(--creme); }
+
+  /* abertura: a caixa */
+  .abertura { padding: 56px 0 0; }
+  .abertura h1 {
+    font: 400 clamp(46px, 7.4vw, 92px)/1.02 var(--serifa);
+    letter-spacing: -0.01em;
+    margin: 0;
+    max-width: 15ch;
+    text-wrap: balance;
+  }
+  .abertura .linha-fina {
+    color: var(--nevoa); font-size: 19px; max-width: 46ch; margin: 22px 0 32px;
+  }
+  .chamada { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .chamada small { color: var(--nevoa); font-size: 14px; }
+
+  .caixa { position: relative; margin-top: 72px; }
+  /* a fresta de luz da tampa */
+  .caixa::before {
+    content: ""; position: absolute; left: -4%; right: -4%; top: 0; height: 2px; z-index: 2;
+    background: linear-gradient(90deg, transparent, var(--ouro) 20%, #ffe2a6 50%, var(--ouro) 80%, transparent);
+    box-shadow: 0 0 22px 4px rgba(243, 185, 77, .55), 0 0 90px 18px rgba(243, 185, 77, .22);
+  }
+  .caixa::after {
+    content: ""; position: absolute; inset: 0 -4% auto; height: 240px; z-index: 1; pointer-events: none;
+    background: radial-gradient(60% 100% at 50% 0%, rgba(243, 185, 77, .16), transparent 70%);
+  }
+  .caixa .dentro { overflow: hidden; padding: 0 2%; }
+  .caixa .dentro img {
+    border-radius: 0 0 14px 14px;
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8);
+    animation: sobe 1.25s cubic-bezier(.2, .7, .1, 1) .25s both;
+  }
+  @keyframes sobe { from { transform: translateY(42%); opacity: .2; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .caixa .dentro img { animation: none; } }
+
+  .lojas { border-top: 1px solid var(--linha); margin-top: -1px; padding: 30px 0 0; color: var(--nevoa); font-size: 16px; }
+  .lojas strong { color: var(--creme); font-weight: 600; }
+
+  /* blocos */
+  section { padding: 120px 0 0; }
+  h2 { font: 400 clamp(34px, 4.4vw, 54px)/1.08 var(--serifa); margin: 0 0 18px; max-width: 16ch; }
+  .texto p { color: var(--nevoa); margin: 0 0 14px; max-width: 48ch; }
+  .texto p strong { color: var(--creme); font-weight: 600; }
+
+  .sofa h2 { max-width: none; }
+  .sofa .tela { margin-top: 40px; border-radius: 16px; overflow: hidden; box-shadow: 0 30px 70px -30px rgba(0,0,0,.9); }
+  .sofa .legenda { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .teclas { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 6px; color: var(--nevoa); font-size: 15px; }
+  .teclas span { display: inline-flex; align-items: center; gap: 8px; }
+  .teclas b {
+    display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px;
+    border-radius: 999px; font: 700 12px/1 var(--texto); color: #fff;
+  }
+
+  .lado { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 72px; align-items: center; }
+  .lado.inverso .texto { order: 2; }
+  .moldura { border-radius: 16px; overflow: hidden; background: var(--ameixa); box-shadow: 0 30px 70px -34px rgba(0,0,0,.9); }
+  .moldura.retrato { max-width: 470px; justify-self: center; }
+
+  ul.pontos { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 12px; }
+  ul.pontos li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; color: var(--nevoa); }
+  ul.pontos li::before {
+    content: ""; width: 8px; height: 8px; margin: 10px 0 0 4px; border-radius: 2px;
+    background: var(--ouro); transform: rotate(45deg);
+  }
+  ul.pontos li strong { color: var(--creme); font-weight: 600; }
+
+  /* avisos: do jeito que aparecem no Windows */
+  .avisos { display: grid; gap: 14px; max-width: 440px; justify-self: center; width: 100%; }
+  .aviso {
+    background: var(--ameixa); border: 1px solid var(--linha); border-radius: 14px;
+    padding: 16px 18px; display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start;
+  }
+  .aviso:nth-child(2) { margin-left: 28px; }
+  .aviso:nth-child(3) { margin-left: 56px; }
+  .aviso .ico { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; }
+  .aviso .ico svg { width: 20px; height: 20px; }
+  .aviso p { margin: 0; color: var(--creme); font-size: 15px; line-height: 1.45; }
+  .aviso small { display: block; color: var(--nevoa); font-size: 13px; margin-top: 3px; }
+
+  .extras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 56px; margin-top: 44px; border-top: 1px solid var(--linha); }
+  .extras div { padding: 26px 0; border-bottom: 1px solid var(--linha); }
+  .extras h3 { font: 600 17px/1.3 var(--texto); margin: 0 0 6px; }
+  .extras p { margin: 0; color: var(--nevoa); font-size: 15px; }
+
+  .fim { text-align: center; padding: 150px 0 120px; }
+  .fim h2 { margin: 0 auto 16px; max-width: 14ch; font-size: clamp(40px, 5.6vw, 68px); }
+  .fim p { color: var(--nevoa); margin: 0 auto 34px; max-width: 44ch; }
+  .fim .chamada { justify-content: center; }
+  .fim img.logo { width: 84px; height: 84px; margin: 0 auto 30px; filter: drop-shadow(0 0 28px rgba(243,185,77,.35)); }
+
+  footer { border-top: 1px solid var(--linha); padding: 26px 0 40px; color: var(--nevoa); font-size: 14px; }
+  footer .faixa { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+  @media (max-width: 880px) {
+    body { font-size: 16px; }
+    .abertura { padding-top: 28px; }
+    .caixa { margin-top: 52px; }
+    section { padding-top: 84px; }
+    .lado, .sofa .legenda { grid-template-columns: 1fr; gap: 36px; }
+    .lado.inverso .texto { order: 0; }
+    .extras { grid-template-columns: 1fr; }
+    .aviso:nth-child(2), .aviso:nth-child(3) { margin-left: 0; }
+    .topo .botao { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="faixa topo">
+  <a class="marca" href="#"><img src="../img/playdora.png" alt="">Playdora</a>
+  <nav class="idiomas"><a href="../" hreflang="pt-BR" lang="pt-BR">Português</a><a class="botao pequeno" href="#baixar">Download free</a></nav>
+</header>
+
+<main>
+  <div class="faixa abertura">
+    <h1>All your games in one box.</h1>
+    <p class="linha-fina">Playdora finds the games you already have on your PC, from every store, and opens any of them from one place. No account, no sign-in.</p>
+    <div class="chamada" id="baixar">
+      <a class="botao" href="../Instalar%20Playdora.exe" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+        Download for Windows
+      </a>
+      <small>Free, 0.8 MB, Windows 10 and 11</small>
+    </div>
+
+    <div class="caixa">
+      <div class="dentro">
+        <img src="../img/en-library.jpg" width="1264" height="852" alt="The Playdora library with Overwatch 2 in the spotlight and the covers of the other installed games below">
+      </div>
+    </div>
+    <p class="lojas">Finds games from <strong>Steam, Epic, Riot, Xbox, GOG, Battle.net, EA, Ubisoft, Rockstar, Amazon and itch.io</strong> on its own, plus anything else you drag in.</p>
+  </div>
+
+  <section class="faixa sofa">
+    <div class="legenda">
+      <div class="texto">
+        <h2>Picked up a controller? It turns into a TV screen.</h2>
+      </div>
+      <div class="texto">
+        <p>Press <strong>View and Menu together</strong> anywhere and couch mode opens on top of everything, with big covers and the game art in the background. Pick one, press A and play. When the game closes, it comes right back.</p>
+        <div class="teclas" aria-label="Controller buttons">
+          <span><b style="background:#3e9c4a">A</b> play</span>
+          <span><b style="background:#c9a227">Y</b> favorite</span>
+          <span><b style="background:#57506a">LB</b> change row</span>
+          <span><b style="background:#c2433b">B</b> exit</span>
+        </div>
+      </div>
+    </div>
+    <div class="tela">
+      <img src="../img/en-couch-mode.jpg" width="1600" height="900" loading="lazy" alt="Playdora couch mode in full screen, with a carousel of covers and the selected game art in the background">
+    </div>
+  </section>
+
+  <section class="faixa lado">
+    <div class="texto">
+      <h2>Every game keeps its story.</h2>
+      <p>Open a game and see how long you played, when you last played and how much space it takes.</p>
+      <ul class="pontos">
+        <li><span><strong>Your status</strong>: playing, finished, want to play or dropped, with a filter for each.</span></li>
+        <li><span><strong>Steam achievements</strong> with your progress, and a link to how long the game takes to beat.</span></li>
+        <li><span><strong>Your 1 to 10 rating</strong> and a notepad to remember where you stopped.</span></li>
+        <li><span><strong>Save backups</strong> every time the game closes. Something broke? One click and it's back.</span></li>
+              </ul>
+    </div>
+    <div class="moldura retrato">
+      <img src="../img/en-game-page.jpg" width="780" height="1016" loading="lazy" alt="Bloons TD 6 page in Playdora with time played, status, Steam achievements and a chart of the last 30 days">
+    </div>
+  </section>
+
+  <section class="faixa lado inverso">
+    <div class="texto">
+      <h2>It tells you what matters.</h2>
+      <p>Every now and then Playdora checks for you and sends a quiet alert in the corner of the screen.</p>
+    </div>
+    <div class="avisos" aria-label="Alert examples">
+      <div class="aviso">
+        <div class="ico" style="background:#2b2333;color:var(--ouro)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 20V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></div>
+        <p>A game is free on Epic<small>Claim it by Thursday</small></p>
+      </div>
+      <div class="aviso">
+        <div class="ico" style="background:#2b2333;color:#7fd39b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01"/></svg></div>
+        <p>A game on your wishlist is on sale<small>Steam wishlist</small></p>
+      </div>
+      <div class="aviso">
+        <div class="ico" style="background:#2b2333;color:#79c6e6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 19h.01"/></svg></div>
+        <p>A game you own was updated, with a summary of the patch notes<small>Updates to your games</small></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa lado">
+    <div class="texto">
+      <h2>Show off your hours.</h2>
+      <p>Playdora counts the time for every game, from any store. Whenever you want, it builds an image ready to post with your top 5, a mosaic of your whole library, or your year in games.</p>
+      <p>The image goes straight to your clipboard: just paste it.</p>
+    </div>
+    <div class="moldura retrato" style="max-width:400px">
+      <img src="../img/en-my-hours.jpg" width="720" height="900" loading="lazy" alt="Image made by Playdora with hours played and the most played games">
+    </div>
+  </section>
+
+  <section class="faixa">
+    <h2>And a lot of little details.</h2>
+    <div class="extras">
+      <div><h3>Opens instantly</h3><p>Sits in the tray using little memory. Ctrl+Alt+G brings it back.</p></div>
+      <div><h3>Quick search</h3><p>Type part of the name, typos and all, and press Enter to play.</p></div>
+      <div><h3>On your Discord</h3><p>Your profile shows the game you're playing and for how long.</p></div>
+      <div><h3>Collections and favorites</h3><p>Sort them your way: this week's, the ones for playing with friends, the backlog.</p></div>
+      <div><h3>Games you own, not installed</h3><p>Your Steam and Epic games that aren't on this PC, with an Install button.</p></div>
+      <div><h3>Free up space</h3><p>See the big games you haven't opened in months and uninstall them right there.</p></div>
+      <div><h3>Five themes</h3><p>Plum, Pitch, Ocean, Forest and Light.</p></div>
+      <div><h3>Updates itself</h3><p>The new version goes in while Playdora sits quietly in the tray.</p></div>
+    </div>
+  </section>
+
+  <section class="faixa fim">
+    <img class="logo" src="../img/playdora.png" width="84" height="84" alt="">
+    <h2>Open the box.</h2>
+    <p>Installs in seconds and finds your games the first time it opens. Uninstall it from Windows like any other program.</p>
+    <div class="chamada">
+      <a class="botao" href="../Instalar%20Playdora.exe" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+        Download for Windows
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="faixa">
+    <span>Playdora, made by Opa Studios. <a href="../privacidade.html">Privacy</a></span>
+    <span>Game names and art belong to their owners.</span>
+  </div>
+</footer>
+
+</body>
+</html>
